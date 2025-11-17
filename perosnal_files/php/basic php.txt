@@ -1,0 +1,333 @@
+What is PHP?
+
+Why use PHP?
+
+Features of PHP
+
+PHP installation (XAMPP/WAMP)
+
+Echo vs Print
+
+Comments
+
+Variables
+
+Constants (define(), const)
+
+Data types
+
+Type juggling & type casting
+
+🟦 2. PHP Syntax
+
+PHP tags <?php ?>
+
+Case sensitivity
+
+Semicolon rules
+
+🟦 3. Operators
+
+Arithmetic
+
+Assignment
+
+Comparison
+
+Logical
+
+Increment / Decrement
+
+String concatenation (.)
+
+Ternary operator
+
+Null coalescing (??)
+
+🟦 4. PHP Strings
+
+String functions
+
+strlen()
+
+strrev()
+
+strpos()
+
+substr()
+
+str_replace()
+
+explode()
+
+implode()
+
+Heredoc & Nowdoc
+
+String interpolation
+
+🟦 5. Arrays
+
+Indexed arrays
+
+Associative arrays
+
+Multidimensional arrays
+
+Array functions:
+
+array_push, array_pop, array_merge
+
+array_unique, array_diff, array_search
+
+sort, ksort, asort, rsort
+
+Foreach loops
+
+🟦 6. Conditional Statements & Loops
+
+if, else, elseif
+
+switch
+
+for loop
+
+while loop
+
+do-while
+
+foreach
+
+break, continue
+
+🟦 7. Functions
+
+User-defined functions
+
+Default arguments
+
+Variable-length arguments
+
+Passing by value & reference
+
+Anonymous functions
+
+Arrow functions (fn() =>)
+
+Recursion
+
+🟦 8. Superglobals
+
+$_GET
+
+$_POST
+
+$_REQUEST
+
+$_SERVER
+
+$_FILES
+
+$_SESSION
+
+$_COOKIE
+
+$_ENV
+
+🟦 9. Form Handling
+
+GET vs POST
+
+Input validation
+
+Uploading files
+
+Sanitization (htmlspecialchars)
+
+🟦 10. Cookies & Sessions
+
+Starting session (session_start())
+
+Setting session variables
+
+Destroying session
+
+Creating cookies
+
+Cookie expiration
+
+🟦 11. OOP in PHP
+
+Class & object
+
+Constructor & destructor
+
+Access modifiers:
+
+public
+
+private
+
+protected
+
+Static properties & methods
+
+Inheritance
+
+Method overriding
+
+Abstract classes
+
+Interfaces
+
+Traits
+
+Polymorphism
+
+Final classes & methods
+
+Magic methods (__construct, __get, __set, __call)
+
+🟦 12. PHP and MySQL
+
+MySQLi vs PDO
+
+Connecting to database
+
+CRUD operations
+
+Prepared statements
+
+Transactions in PDO
+
+Error handling
+
+🟦 13. File Handling
+
+fopen, fread, fwrite, fclose
+
+File uploads
+
+Checking file size & type
+
+Move uploaded file (move_uploaded_file)
+
+🟦 14. Error & Exception Handling
+
+Try, catch, finally
+
+Throwing exceptions
+
+PHP error levels
+
+Custom exceptions
+
+🟦 15. PHP Security Concepts
+
+SQL Injection
+
+XSS
+
+CSRF
+
+Input validation
+
+Password hashing (password_hash())
+
+Prepared statements
+
+HTTPS usage
+
+🟦 16. Sessions Management
+
+Login system
+
+Logout
+
+Role-based access
+
+🟦 17. PHP Advanced Topics
+
+Namespaces
+
+Autoloading (spl_autoload_register)
+
+Composer basics
+
+MVC architecture
+
+REST API with PHP
+
+JSON encode/decode
+
+cURL — API calls
+
+🟦 18. PHP Frameworks (If needed)
+
+Laravel (most common)
+
+CodeIgniter
+
+Symfony
+
+Yii
+
+Key Laravel topics:
+
+Routing
+
+Controllers
+
+Blade templates
+
+Middleware
+
+Eloquent ORM
+
+Migration
+
+Authentication
+
+🟦 19. Important PHP Interview Coding Questions
+
+Fibonacci
+
+Prime number
+
+Factorial
+
+Palindrome
+
+Reverse string
+
+Array duplicates removal
+
+Sorting arrays
+
+Count words
+
+File upload program
+
+CRUD app
+
+🟦 20. Important PHP Theory Questions
+
+Difference between include & require
+
+include vs include_once
+
+GET vs POST
+
+Session vs Cookie
+
+MySQLi vs PDO
+
+When to use traits?
+
+Abstract class vs Interface
+
+echo vs print
+
+array_merge vs array_combine
+
+== vs ===

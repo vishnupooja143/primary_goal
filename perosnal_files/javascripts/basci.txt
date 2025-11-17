@@ -1,0 +1,310 @@
+Basics
+
+What is JavaScript?
+
+Variables (var, let, const)
+
+Data Types (string, number, boolean, null, undefined, object)
+
+Operators (arithmetic, logical, comparison)
+
+Strings & Numbers methods
+
+Conditional Statements (if, else, switch)
+
+Loops (for, while, do-while, for...of, for...in)
+
+Functions
+
+Function declaration
+
+Function expression
+
+Arrow functions
+
+2. Arrays
+
+Array methods
+
+push, pop, shift, unshift
+
+map, filter, reduce
+
+sort, reverse
+
+find, findIndex
+
+includes, indexOf
+
+Iterating arrays
+
+Multidimensional arrays
+
+3. Objects
+
+Object creation
+
+Accessing properties
+
+Adding / Removing properties
+
+this keyword inside objects
+
+Object methods
+
+Object.keys()
+
+Object.values()
+
+Object.entries()
+
+Object.assign()
+
+Nested objects
+
+4. Functions (Deep Concepts)
+
+Callback functions
+
+Higher-order functions
+
+Arrow functions vs normal functions
+
+Rest & Spread operator
+
+Default parameters
+
+Pure functions
+
+IIFE (Immediately Invoked Function Expression)
+
+5. Asynchronous JavaScript
+
+setTimeout, setInterval
+
+Callbacks
+
+Callback Hell
+
+Promises
+
+.then()
+
+.catch()
+
+.finally()
+
+Async/Await
+
+Promise chaining
+
+Fetch API
+
+6. DOM Manipulation
+
+document.getElementById
+
+querySelector, querySelectorAll
+
+Changing HTML content
+
+Changing CSS with JS
+
+Creating & removing elements dynamically
+
+Event Handling
+
+onclick
+
+addEventListener
+
+Event bubbling & capturing
+
+Forms handling
+
+7. ES6+ Concepts
+
+let, const
+
+Template literals
+
+Destructuring (array & object)
+
+Spread operator
+
+Modules (import/export)
+
+Classes and OOP
+
+Generators
+
+Symbols
+
+Optional chaining ?.
+
+Nullish Coalescing ??
+
+8. JavaScript OOP
+
+Classes
+
+Constructors
+
+Inheritance
+
+Polymorphism
+
+Encapsulation
+
+Static methods
+
+super keyword
+
+Prototypes & prototype chain
+
+9. JavaScript Engine & Internals
+
+How JavaScript works
+
+Call stack
+
+Execution context
+
+Memory heap
+
+Hoisting
+
+Scope
+
+Block scope
+
+Function scope
+
+Global scope
+
+Closures
+
+Event Loop
+
+Microtask vs Macrotask queue
+
+10. Browser APIs
+
+LocalStorage
+
+SessionStorage
+
+Cookies
+
+Geolocation API
+
+History API
+
+Web Workers
+
+Window & Document objects
+
+11. Error Handling
+
+try...catch
+
+throw
+
+Custom errors
+
+Error types
+
+SyntaxError
+
+ReferenceError
+
+TypeError
+
+12. JSON
+
+JSON.parse()
+
+JSON.stringify()
+
+API responses
+
+13. Modules & Bundlers
+
+ES Modules (import/export)
+
+CommonJS (require/module.exports)
+
+Bundlers:
+
+Webpack
+
+Vite
+
+Parcel
+
+14. Advanced Topics
+
+Debouncing
+
+Throttling
+
+Currying
+
+Deep copy vs Shallow copy
+
+Event delegation
+
+Memoization
+
+Functional programming principles
+
+15. Interview Coding Questions
+Easy
+
+Reverse a string
+
+Find max/min in array
+
+Remove duplicates
+
+Palindrome check
+
+Count occurrences
+
+Medium
+
+Flatten an array
+
+Anagram check
+
+Longest word in a string
+
+FizzBuzz
+
+Sum of nested arrays
+
+Hard
+
+Implement map, filter, reduce
+
+Implement promise.all
+
+Implement debounce & throttle
+
+Implement custom bind, call, apply
+
+16. JS + Web Development
+
+AJAX
+
+Fetch API
+
+CORS
+
+HTTP methods
+
+Understanding REST API
+
+Working with forms
+
+JWT authentication basics
