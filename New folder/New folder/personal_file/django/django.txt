@@ -1,0 +1,1793 @@
+1. Django Basics
+
+What is Django?
+
+Why Django?
+
+Django vs Flask
+
+MVT Architecture (Model–View–Template)
+
+Django installation
+
+Django project structure
+
+Running the server (python manage.py runserver)
+
+🟦 2. Django Project Structure
+
+Important files:
+
+manage.py
+
+settings.py
+
+urls.py
+
+asgi.py / wsgi.py
+
+Application folders
+
+Templates & Static folders
+
+🟦 3. Django Apps
+
+Creating app (startapp)
+
+Registering app in INSTALLED_APPS
+
+App structure
+
+Views
+
+Models
+
+Templates
+
+Migrations
+
+🟦 4. Django URLs
+
+Root urls.py
+
+App-level URLs
+
+path() vs re_path()
+
+URL parameters
+
+<int:id>
+
+<str:name>
+
+Reverse URL (reverse, url template tag)
+
+🟦 5. Views
+
+Function-based views (FBV)
+
+Class-based views (CBV)
+
+Generic views
+
+Mixins
+
+HttpResponse
+
+JsonResponse
+
+Render function
+
+🟦 6. Templates
+
+Template inheritance
+
+Blocks
+
+Extending base template
+
+For loops
+
+If conditions
+
+Filters
+
+Template context
+
+Template tags
+
+🟦 7. Static & Media Files
+
+Static files setup
+
+STATIC_URL, STATICFILES_DIRS
+
+Media files setup
+
+Using images in templates
+
+🟦 8. Django Models
+
+Model class
+
+Fields
+
+CharField
+
+IntegerField
+
+BooleanField
+
+DateField
+
+ForeignKey
+
+ManyToManyField
+
+OneToOneField
+
+Model methods
+
+Meta class
+
+Auto-created primary key
+
+Choices
+
+🟦 9. ORM (Object Relational Mapping)
+
+QuerySet basics
+
+filter()
+
+get()
+
+all()
+
+exclude()
+
+order_by()
+
+values()
+
+values_list()
+
+annotate()
+
+aggregate()
+
+Joins
+
+Raw SQL queries
+
+🟦 10. Django Migrations
+
+Create migration (makemigrations)
+
+Apply migration (migrate)
+
+Migration files
+
+Fake migrations
+
+Altering models
+
+🟦 11. Forms
+
+Django form class
+
+Form validation
+
+Clean methods
+
+Error messages
+
+ModelForm
+
+CSRF
+
+File uploads
+
+🟦 12. Django Admin
+
+Register models
+
+Custom admin
+
+Search fields
+
+List display
+
+Filters
+
+Inline admin
+
+🟦 13. Authentication System
+
+login, logout, authenticate
+
+Django User model
+
+Custom user model
+
+Password hashing
+
+Permissions
+
+Groups
+
+Authorization backend
+
+🟦 14. Sessions & Cookies
+
+Using sessions
+
+Setting session data
+
+Reading session data
+
+Cookies creation
+
+Cookie expiration
+
+🟦 15. Middleware
+
+Built-in middleware
+
+Custom middleware
+
+Request & response cycle
+
+Before & after request
+
+🟦 16. Django REST Framework (DRF)
+
+Key concepts:
+
+Serializers
+
+ModelSerializer
+
+APIView
+
+ViewSet
+
+Routers
+
+Authentication
+
+Permissions
+
+Token / JWT Authentication
+
+Pagination
+
+Filters
+
+Versioning
+
+Throttling
+
+🟦 17. Django Signals
+
+Pre-save
+
+Post-save
+
+Pre-delete
+
+Post-delete
+
+Use cases
+
+Connecting signals
+
+🟦 18. Caching
+
+In-memory caching
+
+Redis cache
+
+Per-view cache
+
+Template-level cache
+
+Low-level cache
+
+🟦 19. File Handling
+
+Image uploads
+
+File uploads
+
+Handling large files
+
+File path settings
+
+🟦 20. Django Security
+
+CSRF
+
+XSS
+
+SQL Injection protection
+
+Clickjacking
+
+Secure cookies
+
+Allowed hosts
+
+🟦 21. Django Deployment
+
+Gunicorn
+
+Nginx
+
+uWSGI
+
+Docker
+
+Environment variables
+
+Static file serving
+
+Media file serving
+
+🟦 22. Django Testing
+
+Unit testing
+
+Client tests
+
+API tests
+
+Test database
+
+Mocking
+
+🟦 23. Django Performance Optimization
+
+Query optimization
+
+Select related
+
+Prefetch related
+
+Caching
+
+Background tasks (Celery)
+
+🟩 Bonus Topics—Frequently Asked
+
+Django architecture
+
+What is WSGI/ASGI?
+
+Django lifecycle
+
+Why Django is secure?
+
+Difference between Flask and Django
+
+DRY principle
+
+Fat models, thin views concept
+
+🟦 24. Common Django Coding Tasks
+
+CRUD operations in Django
+
+File upload module
+
+Login system
+
+JWT authentication API
+
+Register/Login API
+
+Pagination API
+
+Django + React integration
+
+Django + MySQL projec
+
+
+
+🟦 Basic Migration Questions
+
+What are Django migrations?
+
+ ===>Migrations automatically manage and update the database structure based on Django models.
+
+Why do we need migrations in Django?
+
+ ===>We need migrations so that Django can automatically update and manage the database schema whenever models change — without writing SQL manually.
+
+Who generates migrations — developer or Django?
+
+ ===>The developer triggers migrations, but Django actually creates them.
+
+What is makemigrations?
+
+ ===>makemigrations creates migration files but does NOT apply them to the database.
+
+What is migrate?
+
+ ===>migrate updates the database according to the migration files.
+
+When should you run makemigrations?
+
+ ===>Run makemigrations whenever your models change, so Django can generate migration files.
+
+When should you run migrate?
+
+ ===>Run migrate to apply migration files and update your database schema.
+
+What is the migrations folder?
+
+ ===>The migrations folder contains all migration files that track and manage database schema changes for a Django app.
+
+What is inside a migration file?
+
+===>A migration file contains Python instructions that describe how to update the database schema based on changes in your models.
+
+Why migration files start with numbers (0001, 0002…)?
+
+===>Migration numbers (0001, 0002…) represent the sequence of database schema changes, ensuring Django applies them in the correct order.
+
+Difference between model and migration?
+
+  ==>“A model defines what the database structure should be, while a migration is the actual set of instructions that Django uses to create or modify that structure in the database.”
+
+Where are migrations stored?
+
+===>“Django stores migrations inside a migrations/ folder located inside each app. Every app maintains its own migration history using numbered migration files.”
+
+What is init.py inside migrations folder?
+
+===>“__init__.py inside the migrations folder marks it as a Python package so Django can import and manage migration files. Without this file, Django cannot detect or execute migrations.”
+
+🟦 Intermediate Migration Questions
+
+What is a migration dependency?
+
+===>A migration dependency tells Django which migrations must be applied before the current migration. It ensures the correct order of database changes across the same app or multiple apps.
+
+What is initial migration?
+
+ ===>An initial migration is the first migration Django generates for an app. It sets up the initial database schema by creating all the tables and fields defined in the models. It is usually named 0001_initial.py.
+
+What happens if we delete migration files?
+
+===>If you delete migration files without resetting the database, Django will lose track of the database changes, causing errors and inconsistencies. It is only safe to delete migrations when you also reset the database or before the migrations are used in production.
+
+What happens if we delete the migrations folder?
+
+===>If you delete the entire migrations folder without resetting the database, Django loses track of all schema changes, causing errors like “table already exists” or missing migration errors. It is only safe to delete the folder when the database is also reset or before the project is in use.
+
+Can migration files be edited manually?
+
+===>Yes, Django migration files can be edited manually, but only before they are applied or in special situations. Editing applied migrations can cause serious inconsistencies in the database and should be avoided.
+
+What does “Your models have changes not yet reflected in a migration” mean?
+
+===>It means you modified your models but have not generated the corresponding migration file, so the database isn't updated with those changes yet.
+
+What does “No changes detected” mean?
+
+===>“No changes detected” means Django did not find any model changes that require a migration, so it did not generate a new migration file.
+
+What is fake migration? What is --fake?
+
+===>A fake migration is when Django marks a migration as applied without actually executing it on the database. The --fake option is used when the database is already in the required state but Django’s migration history is out of sync.
+
+What is migrate --plan?
+
+===>migrate --plan shows the list of migrations that will be applied, without actually applying them. It’s used to preview the migration order and changes before running migrate.
+
+What is showmigrations?
+
+===>showmigrations displays all migrations in the project and marks which ones are applied ([X]) and which ones are pending ([ ]). It helps developers see the migration status for each app.
+
+What is sqlmigrate?
+
+===>sqlmigrate shows the SQL statements that will be executed for a migration, without applying the migration. It helps developers preview and understand the actual database operations.
+
+What happens during migrate step-by-step?
+
+===>When you run migrate, Django builds a dependency graph of migrations, computes which ones need applying, runs each migration’s operations (updating in-memory state and executing SQL/Python) inside transactions, and records each applied migration in the django_migrations table.
+
+How Django detects model changes?
+
+===>Django detects model changes by comparing the current model definitions in models.py with the model state stored in the latest migration files. If the two states differ, Django generates a new migration. It does not compare models with the actual database.
+
+Why migration conflicts occur?
+
+==>Migration conflicts occur when two or more migrations have the same parent migration, often due to parallel development or branching. Django cannot determine a correct order, so a merge migration is needed to resolve the conflict.
+
+How to solve migration conflicts?
+
+===>Migration conflicts occur when two or more migrations have the same parent and Django cannot determine their order. They are solved by creating a merge migration using makemigrations --merge, which depends on all conflicting migrations and restores a linear migration graph.
+
+What is migration squashing?
+
+ ===>Migration squashing is the process of combining multiple migrations into a single migration file to simplify migration history, reduce clutter, and improve performance when setting up the database from scratch.
+
+How to rename a model field with migrations?
+
+===>To rename a model field in Django, update the field name in models.py and run makemigrations. Django generates a migration using RenameField that preserves existing data. Then run migrate to apply the change to the database.
+
+What happens if you remove a model?
+
+===>When you remove a model in Django and run makemigrations, Django generates a DeleteModel migration. Applying it with migrate drops the corresponding table from the database, removes the model from Django’s state, and deletes all its data. Care must be taken to update references and handle relationships.
+
+What happens if you remove a field?
+
+===>When you remove a field in Django and run makemigrations, Django generates a RemoveField migration. Applying it with migrate deletes the corresponding column from the database, removes the field from Django’s model state, and deletes all data in that column. References to the field must also be updated in the code.
+
+🟦 Database-Specific Questions
+
+Do migrations change database structure or data?
+
+
+ ==>Migrations in Django primarily change the database structure by modifying the schema, such as creating or altering tables, adding or removing fields, and setting constraints. While migrations can also manipulate data through data migrations (e.g., to populate a new field with default values or update existing records), the core purpose of migrations is to manage and apply schema changes to the database structure.
+
+Can migrations cause data loss?
+
+==>Yes, migrations can potentially cause data loss, but it depends on the type of migration and how it's executed
+   ==>Dropping Fields or Models
+   ==>Incompatible Data Type Changes
+   ==>Manual Edits to Migrations
+
+What happens to existing data when we add a NOT NULL field?
+
+  ==>When we add a NOT NULL field, Django must fill that field for old records. Since it can’t leave existing rows empty, it either requires a default value or you must make the field nullable. If you don’t provide either, Django will show an error and stop the migration.
+
+How to add a default value through migration?
+
+===>To add a default value in Django migration, either update the model field with default= and generate migration, or use RunPython() inside the migration to update existing database rows safely.
+
+What does RunPython do in migrations? 
+
+==>RunPython is a Django migration operation used for data migrations. It allows executing custom Python code (using the Django ORM) during migration to update existing records, backfill values, or transform data when schema changes require it.
+
+Can migrations run raw SQL?
+
+  ===>Yes, Django migrations can run raw SQL using the RunSQL operation. It allows executing custom database commands like data updates, triggers, stored procedures, or advanced indexing that may not be supported by the Django ORM. You can also provide reverse SQL to make the change reversible.
+
+How to write custom migration operations?
+
+  ===>Custom migration operations allow developers to define their own logic that executes during database migrations. They are useful when Django’s built-in migration operations (AddField, RunPython, RunSQL) are not enough. A custom operation can define how the migration affects database state, how to reverse it, and even generate SQL if needed.
+
+Does Django support transactional migrations?
+
+  ===>Yes, Django supports transactional migrations. If a migration fails, Django rolls back all changes so the database remains consistent. However, full support depends on the database backend — PostgreSQL supports it fully, while MySQL and SQLite may not support all operations transactionally.
+
+🟦 Advanced & Real-Time Scenario Questions
+
+What is a migration conflict error and how to fix it?
+
+ ===>A migration conflict occurs when two migrations in the same app are created independently from the same parent migration, so Django cannot determine a linear order to apply them.
+  
+  ==>python manage.py makemigrations --merge
+
+
+What happens if two developers create different migrations at the same time?
+
+ ==>If two developers create migrations independently from the same parent migration, Django sees this as a migration conflict, because both migrations have the same parent and it cannot determine which one
+
+How do you apply migrations only to one app?
+
+ ===>python manage.py migrate <app_name>
+ ===>python manage.py migrate your_app_name <migration_name>
+
+How to revert a migration?
+
+==>python manage.py migrate your_app_name zero
+
+How to revert all migrations for an app?
+
+===>python manage.py migrate your_app_name zero
+
+
+How to delete all migrations and recreate them?
+
+    ===>python manage.py migrate your_app_name zero
+    ==>Delete all migration files except __init__.py.
+    ===>python manage.py makemigrations <app_name>
+    ===>python manage.py migrate
+
+
+Should migration files be committed to Git?
+
+  ==>Yes, migration files should be committed to version control (Git).
+      ==>Consistency across environments
+      ==>Collaboration
+      ==>Deployment
+  
+
+What is a “ghost migration”?
+
+===>A ghost migration happens when Django thinks a migration has been applied, but the database schema does not reflect it, causing a mismatch between migration history and actual tables.
+
+
+
+What is schema migration vs data migration?
+
+==>Schema migrations are structural: they tell Django how the database should look.
+==>Data migrations are functional: they tell Django how the data should change or populate.
+
+Why Django warns: “You are trying to add a non-nullable field without a default”?
+
+
+===>Django warns this because you’re adding a non-nullable field to a table that already has data, and the database needs a value for all existing rows. Since you didn’t provide a default, Django cannot safely create the column without violating the non-null constraint.
+
+🟦 Practical Scenario Questions (Very Common in Interviews)
+
+You added a new field but migrate says “No changes detected” — why?
+
+   ==>“Django says ‘No changes detected’ usually because the model file wasn’t saved, the app isn’t in INSTALLED_APPS, the field is misdefined, or the change was already included in a previous migration.”
+      
+       1.model file wasn’t saved
+       2.app name misdefined
+       3.changes already included
+
+Your migration applied locally but fails in production — what do you do?
+
+  ===>“If a migration works locally but fails in production, I first check the migration history, inspect the error, ensure safe defaults for new fields, test against a production-like DB, and apply migrations incrementally, rolling back if necessary.”
+
+  1.Database differences – e.g., SQLite locally, PostgreSQL/MySQL in production.
+
+  2.Missing dependencies – app or migration order differs.
+
+  3.Existing data conflicts – new non-nullable fields without defaults.
+
+  4.Permissions / constraints – production DB may restrict certain operations.
+
+  5.Code version mismatch – production code not synced with migrations.
+
+
+
+Team A created 0003 migration, Team B also created 0003 — how do you fix?
+
+  ===>“If two developers create the same numbered migration, Django shows a conflict. I resolve it by running makemigrations --merge to generate a merge migration that combines both changes safely, verify the contents, and then apply it.”
+
+ 1. Identify the Conflicting Migrations
+    ==>python manage.py makemigrations --merge
+ 2.Create a Merge Migration
+   ==>python manage.py makemigrations --merge
+  3.Verify Merge Migration
+
+
+
+You renamed a field but Django created DROP + ADD new field — why?
+
+ ===>“If you rename a field in the model, Django may generate DROP + ADD because it can’t detect the rename automatically. To preserve data, use a RenameField migration, which tells Django explicitly to rename the column without losing existing data.”
+
+How to create a migration that fills existing rows with default values?
+
+How do you undo only the last migration?
+
+ ==>python manage.py showmigrations
+ ==>python manage.py migrate <app_name> <previous_migration>
+        or
+ ==>python manage.py migrate your_app_name 0004 --fake
+
+Why “migrate” does nothing even though migration files exist?
+
+  ==>Migrations already applied
+  ==>Migration dependencies satisfied
+  ==>App not in INSTALLED_APPS
+  ==>No schema changes
+  ==>Migration files in the wrong location or syntax errors
+
+
+Why migrations sometimes do not appear in makemigrations?
+
+  ==>No actual model changes
+  ==>Field name changed, but Django thinks it’s the same column
+  ==>Migration already exists
+  ==>App not in INSTALLED_APPS
+  ==>Changes not affecting DB schema
+  
+
+How to run only one specific migration?
+
+ ===>python manage.py migrate <app_name> <migration_name>
+
+
+How to check which migrations are applied in the database?
+
+  ==>python manage.py showmigrations
+  ==>SELECT * FROM django_migrations WHERE app = 'your_app_name';
+
+
+
+               ===============================================View=================================================
+
+A view is a Python function or class that receives a web request and returns a web response.
+Essentially, it contains the logic for processing requests and deciding what data or template to send back to the user.
+
+===>Function-Based Views (FBV)  ===>Defined as a Python function.
+===>Class-Based Views (CBV)    ===>Defined as a Python class.Provide built-in methods for common tasks (list, create, update, delete).
+===>Generic Class-Based Views   ===>A special kind of CBV provided by Django to simplify common patterns.Reduces boilerplate code.Examples: ListView, DetailView, CreateView, UpdateView, DeleteView.
+
+
+===>FBV
+from django.http import HttpResponse
+
+def home(request):
+    return HttpResponse("Hello, Django!")
+
+===>CBV
+from django.views import View
+from django.http import HttpResponse
+
+class HomeView(View):
+    def get(self, request):
+        return HttpResponse("Hello, Django!")
+
+===>GCBV
+
+from django.views.generic import ListView
+from .models import Book
+
+class BookListView(ListView):
+    model = Book
+    template_name = "book_list.html"
+
+
+
+    Basic Understanding
+
+What is a view in Django?
+
+ ===>A view in Django is a Python function or class that receives a web request and returns a web response.
+It contains the logic to process requests, interact with models (data), and render templates (HTML) or return other response types like JSON.
+
+What is the role of a view in Django’s MTV architecture?
+
+ ===>In Django’s MTV (Model–Template–View) architecture, the view acts as the bridge between models and templates.
+It processes incoming HTTP requests, interacts with models to fetch or update data, and then returns a response, often by rendering a template or returning JSON.
+
+How do views interact with models and templates?
+
+  ===>In Django, views act as the bridge between models and templates:
+      With models: Views query or update the database by interacting with models.
+      With templates: Views pass data to templates to render HTML, or return other response types like JSON.
+
+What types of views exist in Django?
+
+===>Django has three main types of views:
+    1.Function-Based Views (FBV)
+    2.Class-Based Views (CBV)
+    3.Generic Class-Based Views (Generic CBV)
+
+====================================Function-Based Views (FBV)====================================================
+
+===>FBVs are simple Python functions used to handle HTTP requests. They allow writing logic step-by-step and make it easy to customize request handling. They are useful for small and straightforward views.
+
+What is a function-based view?
+
+====>A Function-Based View (FBV) is a view in Django written as a regular Python function that receives an HTTP request and returns an HTTP response. It contains the full request-handling logic inside one function—such as reading data, interacting with models, applying business logic, and returning a rendered template or response.
+
+How do you handle GET and POST requests in FBVs?
+
+  ===>In FBVs, GET and POST requests are handled by checking request.method. Typically, a GET request returns the form or page, while a POST request processes submitted data
+
+      if request.method == "POST":
+        # process form data
+    else:
+        # show form
+
+
+How do you return different response types (HTML, JSON, redirect) in a FBV?
+
+    Response     ===>   Type	Function Used 
+    HTML         ===>   render()              ===>/demo/?type=html
+    JSON  	     ===>   JsonResponse()        ===>/demo/?type=json
+    Redirect     ===>   redirect()            ===>/demo/?type=redirect
+    Plain text   ===>   	HttpResponse()      ===>/demo/
+
+How do you handle forms in a function-based view?
+
+
+Step	              ===>    Purpose
+Create Form         ===>    Define fields
+Use Form in View    ===>   	Handle GET/POST
+Render Template     ===>   	Display form to user
+Validate & Process  ===>   	Save, Redirect, or Show Errors
+
+
+How do you apply decorators (e.g., login_required) to function-based views?
+
+===>In Function-Based Views, decorators like login_required are applied directly above the view function. They are used to add extra behavior such as authentication, permissions, caching, or rate limiting before executing the view logic.
+
+==============================================Class-Based Views (CBV)====================================================================
+
+What is a class-based view in Django?
+
+====>A Class-Based View is a view in Django implemented using a class rather than a function. It allows request handling to be organized into separate methods (like get() and post()), supports inheritance, and makes code more reusable and easier to maintain.
+
+===>Why CBVs?
+
+  Cleaner code structure
+  Reusability through inheritance
+  Built-in generic views (ListView, CreateView, UpdateView, DeleteView)
+  Easier to extend large or complex logic
+
+====>We call as_view() — this converts the class into a callable function for Django.
+
+===>A Class-Based View organizes request logic into a class structure, making code reusable, modular, and easier to extend—especially for CRUD operations.
+
+
+Difference between FBV and CBV?
+
+
+Feature	                             Function-Based View (FBV)	                              Class-Based View (CBV)
+Definition          	       A view written as a Python function.                         	A view written as a Python class.
+Structure             	  All logic (GET, POST, etc.) is inside a single function.    	Request handling is separated into methods like get(), post().
+Readability       	          Simple and easy for small views.	                              Cleaner and more organized for complex logic.
+Reusability          	Reuse is manual and repetitive.                                    	Highly reusable using inheritance and mixins.
+Customization         	 equires writing code from scratch.	                            Can use built-in generic views to reduce repeated code.
+Built-in Support        	No generic shortcuts.	                                 Supports powerful Generic views (ListView, CreateView, UpdateView, etc.).
+Best Use Case             	Small, simple logic (ex: just return a template).                     	Large or repeated features like CRUD operations.
+Learning Curve       	   Easy for beginners.	                                           Slight learning curve but powerful.
+
+====>Function-Based Views are simple and easier to write for small logic, but Class-Based Views provide better structure, reusability, and built-in generic views that reduce repetitive code — especially useful for CRUD operations.
+
+How do you handle GET and POST requests in a CBV?
+
+===>In a Class-Based View, Django handles different request types by defining separate methods like get() for GET requests and post() for POST requests. The as_view() method routes the incoming HTTP method to the matching class method.
+
+What is the purpose of as_view() in CBVs?
+
+====>as_view() converts a Class-Based View into a callable view function. Django requires a function for request handling, so as_view() maps HTTP methods like GET and POST to their corresponding class methods and instantiates the view for each request.
+
+    User requests /hello/
+    Django calls HelloView.as_view()
+    as_view() creates a view function
+    The function creates an instance of HelloView
+    It checks request method (GET)
+    Calls the class' get() method
+
+How do you use mixins in class-based views?
+
+====>Mixins allow us to extend functionality of class-based views using multiple inheritance. They provide reusable features such as authentication, permission checking, pagination, or form handling. Mixins must be placed before the base view class to ensure correct method resolution.
+
+Can you override default methods in CBVs? Give an example.
+
+===>Yes, Django allows overriding default methods in Class-Based Views. This helps customize behavior such as query filtering, request handling, and form processing. Methods like get(), post(), get_queryset(), dispatch(), and form_valid() are commonly overridden.
+
+
+Method	                                Used In	                                     Purpose
+get()	                                  View	                                  Custom response for GET
+post()	                                 View	                                    Custom POST logic
+get_queryset()                   	     ListView                                	Modify database query
+get_context_data()           	      All Generic Views                        	Add extra context to template
+form_valid()	                     CreateView, UpdateView             	Custom action after successful form submit
+dispatch()	                            All CBVs	                         Apply logic before deciding GET/POST
+
+
+=================================Generic Class-Based Views================================
+
+What are generic views in Django?
+
+===>Generic views are Django's ready-made class-based views that automate common tasks like displaying records or performing CRUD operations. They reduce repeated code, improve maintainability, and speed up development while still allowing customization.
+
+
+Category                                    	View Name	                                    Purpose
+Display Data	                            ListView, DetailView	                 Show multiple or single record
+Create	                                       CreateView	                                 Save new record
+Update	                                       UpdateView	                                Edit existing record
+Delete	                                       DeleteView	                                  Delete a record
+Form Handling                            	   FormView	                                     Handle any form manually
+Redirect	                                   RedirectView	                          Send user to another URL
+
+
+Difference between CBV and generic CBV?
+
+
+======>A Class-Based View (CBV) is the base concept where you write request handling logic inside a class using methods like get() and post(). Generic CBVs are specialized built-in CBVs that provide common functionality like listing, creating, updating, and deleting objects with minimal code. CBVs give structure, while Generic CBVs give ready-to-use functionality.
+
+Feature	                                          CBV (Class-Based View)	                                                                             Generic CBV (Generic Views)
+Definition	                                    A view written using a class where you manually define logic like get(), post(), etc.    	A pre-built class-based view provided by Django to perform common tasks automatically.
+Level of Code                             	Low-level — you write most of the logic yourself.                                                   	High-level — Django provides ready-made logic.
+Purpose	                                   Gives structure and separation of GET/POST logic, but still requires coding.                           	Reduces boilerplate code and speeds up development using built-in CRUD behavior.
+Flexibility                                	More flexible because youre building everything.	                                              Less writing, but inherits structure — can override methods if needed.
+Examples	                              View, TemplateView                                                         	ListView, DetailView, CreateView, UpdateView, DeleteView, FormView
+Use Case                                 	When logic is highly customized or unique.	                                          When implementing common patterns like forms, list pages, detail pages, CRUD.
+
+Examples of generic views: ListView, DetailView, CreateView, UpdateView, DeleteView.
+
+
+====>Django generic views are ready-made class-based views that simplify common tasks like listing objects, showing details, and handling CRUD operations. They reduce boilerplate code and allow developers to build applications faster with consistent structure.
+
+How do you customize the template or queryset in a generic view?
+
+
+====>You customize generic views by overriding class attributes like template_name and queryset,
+or by overriding methods like get_queryset() and get_context_data() to control what data is displayed and which template is used.
+
+How do you pass extra context data in generic views?
+
+===>Extra context can be passed in generic views by overriding get_context_data() and adding custom values to the returned dictionary. Django automatically merges it with the default context.
+
+How do you handle form validation in CreateView or UpdateView?
+
+
+Method	                               Runs when?	                                          Purpose
+form_valid()	                   When the form is valid	                           Save the form / extra logic / redirect
+form_invalid()                 	When the form has errors	                          Handle failed validation (logging, messages, etc.)
+clean() inside the form            Custom field validation logic
+
+
+===>Django handles validation automatically in CreateView/UpdateView using the form class. To apply custom validation, override form_valid() or place validation logic inside clean() in the form. If validation fails, Django automatically calls form_invalid() and redisplays the form with errors.
+
+=================URL and View Interaction=======================================
+
+How do you connect a view to a URL?
+
+===>A view is connected to a URL by defining a URL pattern in urls.py that maps a specific path to a view function or class. Django uses this mapping to determine which view should handle a request when a user visits a particular URL.
+
+How do you pass parameters from a URL to a view?
+
+Converter          	         Meaning
+<int:id>	               Accepts numbers only
+<str:name>	            Any string (no slashes)
+<slug:slug>	           Letters, numbers, hyphens
+<uuid:code>               	UUID values
+<path:value>	           Full path including /
+
+===>Django allows passing parameters to a view either through URL path converters or query parameters. Path converters capture values directly from the URL and pass them as function arguments, while query parameters are accessed using request.GET.
+
+Difference between <int:id> and <str:slug> in URLs?
+
+===><int:id> accepts only numeric values and is usually used for database IDs, while <slug:slug> is used for readable, SEO-friendly URLs and accepts letters, numbers, hyphens, and underscores.
+
+
+==><int:id>
+  Accepts only whole numbers
+  If user enters text, Django returns 404
+  Commonly used for numeric primary keys
+
+==><str:slug>
+  Accepts a slug format → only:
+  ✔ letters
+  ✔ numbers
+  ✔ hyphens -
+  ✔ underscores _
+
+How does Django resolve URLs to views?
+
+
+===>Django resolves URLs using its URL dispatcher. When a request arrives, Django looks through the URL patterns in urls.py from top to bottom. As soon as it finds a matching pattern, it routes the request to the associated view and passes any captured parameters. If no match is found, Django returns a 404 error.
+
+===>Step-by-Step Process (Flow)
+      Browser sends a request → e.g., /employees/5/
+      Django loads the root urls.py (project level).
+      Django checks each URL pattern from top to bottom.
+      When a pattern matches (e.g., <int:id> fits), Django extracts parameters.
+      Django calls the corresponding view function or class.
+      The view returns an HttpResponse.
+      Django sends the response back to the browser.
+
+==============================================Advanced / Practical Questions=====================================================
+
+How do you return JSON responses from a view?
+
+===>Use JsonResponse to return JSON data from Django views. It automatically serializes Python dictionaries into JSON. For lists, set safe=False. Class-based views can also return JSON by calling JsonResponse inside get() or post().
+
+How do you handle AJAX requests in Django views?
+
+===>To handle AJAX requests in Django, the view checks if the request is asynchronous (via X-Requested-With header) and returns a JSON response using JsonResponse. CSRF tokens must be sent for POST requests, or @csrf_exempt can be used for testing.
+
+How do you use class-based views for APIs (e.g., with DRF)?
+
+===>Class-Based Views in DRF are used to build API endpoints. APIView allows full control of request handling (GET, POST, etc.), while generic CBVs like ListCreateAPIView provide ready-made behavior for common API patterns. They integrate serializers, authentication, and permissions, reducing boilerplate and keeping code maintainable.
+
+How can you optimize views for performance?
+
+===>To optimize Django views, reduce database queries using select_related/prefetch_related, cache results or entire views, paginate large querysets, minimize template logic, and use AJAX/JSON for partial updates. Efficient QuerySet evaluation and proper use of middleware also improve performance.
+
+How do you handle exceptions in views?
+
+===>In Django, exceptions in views can be handled using try-except blocks, by overriding dispatch() in class-based views, using decorators, or globally via middleware. In APIs, exceptions can be converted into meaningful HTTP responses like 404 or 500 to improve user experience and debugging.
+
+How to apply authentication and permissions to views?
+
+===>Authentication ensures a user is logged in, while permissions control what logged-in users can do. In FBVs, use @login_required or custom decorators. In CBVs, use LoginRequiredMixin and PermissionRequiredMixin. In DRF, use authentication_classes and permission_classes for API access control.
+
+========================================= Miscellaneous / Conceptual==================================================
+
+Can a view exist without a template? Give examples.
+
+===>A view does not require a template. Templates are only needed for rendering HTML. Views can return plain text, JSON, files, redirects, or any HTTP response. Examples include HttpResponse, JsonResponse, redirect(), FileResponse, and API responses using DRF.
+
+Difference between a view and a URL dispatcher.
+
+===>A view is the function or class that processes a request and returns a response. The URL dispatcher (defined in urls.py) maps incoming URLs to the appropriate view, determining which code should run when a user visits a URL.
+
+Difference between a view and a serializer (for APIs).
+
+===>In DRF, a view handles the API request, executes business logic, and returns a response, while a serializer is responsible for transforming and validating data between Python objects and JSON. Views orchestrate, serializers format and validate.
+
+What is the difference between HttpResponse, JsonResponse, and render?
+
+===>HttpResponse returns raw content, JsonResponse returns JSON data (for APIs or AJAX), and render combines template rendering with returning an HTTP response for HTML pages.
+
+How are views tested in Django?
+
+===>Views are tested in Django using django.test.TestCase and self.client. You simulate HTTP requests (GET, POST, etc.) to views, check response status, content, JSON output, and any changes in the database. Both function-based and class-based views are tested this way.
+
+
+
+
+
+What is a Django template?
+
+===>A Django template is an HTML file with placeholders, tags, and filters that allows dynamic content rendering. It separates the presentation layer from business logic and is used in views to generate responses.
+
+How do templates connect with views?
+
+
+===>Templates connect with views through the render() function, where the view provides the template name and context data. The template engine then generates HTML, which is returned to the user as an HTTP response.
+
+Can a view exist without a template?
+
+===>Yes, a view can exist without a template. Templates are only required for rendering HTML pages, but views can return plain text, JSON, redirects, or files as HTTP responses.
+
+Where are templates stored in a Django project?
+
+==>Templates in Django can be stored at the app level (myapp/templates/myapp/) or project level (project/templates/). Django finds them via the TEMPLATES setting, checking DIRS first, then app template folders if APP_DIRS=True.
+
+How do you render a template in a view?
+
+===>To render a template in Django, use the render() function in a view. Pass the request object, template name, and a context dictionary. The template engine combines the template with the context and returns an HttpResponse with HTML.
+
+ Template Variables
+
+How do you pass variables from a view to a template?
+
+===>Variables are passed from a view to a template using a context dictionary. Keys in the dictionary become variable names in the template, which can be accessed using {{ key }} syntax. Any Python object can be passed, including strings, numbers, lists, dictionaries, querysets, or model instances.
+
+How do you access object attributes in a template?
+
+===>In Django templates, you access object attributes using dot notation. For example, {{ employee.name }} displays the name attribute of an employee object. This works for model instances, dictionaries, and items in a list.
+
+Can you access dictionary keys in templates?
+
+===>Yes, in Django templates you can access dictionary keys using dot notation (e.g., {{ mydict.key }}). For looping, you can use {% for key, value in mydict.items %}. Complex keys may require preprocessing or a custom filter.
+
+  Using Bracket Notation
+    By default, Django prefers dot notation.
+    If the key contains spaces or special characters, use the {{ dict.key }} format with filters, or create a custom template filter for complex keys.
+
+
+    Key Points
+      Dot notation works for simple dictionary keys.
+      For complex keys (spaces, symbols), preprocess in view or use filters.
+      You can loop over dictionaries using .items.
+      Templates do not allow arbitrary Python expressions, so access must be via keys/attributes.
+
+How do you access list items or loop counters in templates?
+
+===>In Django templates, loop over lists or querysets using {% for item in list %}. Access the item with {{ item }} and loop metadata with forloop variables like forloop.counter, forloop.first, and forloop.last to manage indexes or conditions.
+
+Variable	                           Description
+forloop.counter	             1-based index of the current iteration
+forloop.counter0	               0-based index
+forloop.first	               True if the first item
+forloop.last	               True if the last item
+forloop.revcounter	            1-based index from the end
+forloop.revcounter0	                  0-based index from the end
+forloop.parentloop	             Access outer loop in nested loops
+
+How can you display a default value if a variable is None or missing?
+
+===>To display a default value in Django templates, use the default filter: {{ variable|default:"Default Value" }}. For None values specifically, use default_if_none. You can also use {% if variable %}…{% else %}…{% endif %} for more control.
+
+Key Points
+  default → for missing or falsy variables.
+  default_if_none → only for None values.
+  {% if %} → for custom or complex conditions.
+
+ Template Tags
+
+What are template tags in Django?
+
+   Tag	                                                                Purpose
+{% for %} ... {% endfor %}                           	Loop over a list, queryset, or iterable
+{% if %} ... {% endif %}	                                Conditional rendering
+{% ifequal %} ... {% endifequal %}                   	Compare two values (older versions)
+{% block %} ... {% endblock %}	                        Define a block for template inheritance
+{% extends "base.html" %}	                             Inherit from a base template
+{% include "header.html" %}                           	Include another template
+{% csrf_token %}	                                      Add CSRF protection in forms
+{% url 'view_name' arg %}                               	Generate dynamic URLs
+{% load custom_tags %}                               	Load custom template tags or filters
+
+Name some common built-in template tags.
+
+
+==>Control Flow Tags
+  {% for item in list %} ... {% endfor %} → Loop over a list, queryset, or iterable
+  {% if condition %} ... {% elif condition %} ... {% else %} ... {% endif %} → Conditional rendering
+  {% empty %} → Used inside a for loop to handle empty iterables
+
+==> Template Inheritance Tags
+  {% block block_name %} ... {% endblock %} → Define a block in a template
+  {% extends "base.html" %} → Inherit from a base template
+  {% include "file.html" %} → Include another template
+
+==> URL and Static Tags
+  {% url 'view_name' arg1 arg2 %} → Generate URLs dynamically
+  {% static 'path/to/file.css' %} → Link static files (CSS, JS, images)
+
+==> Form and Security Tags
+  {% csrf_token %} → Add CSRF token in forms for security
+  {% verbatim %} ... {% endverbatim %} → Render raw text without template processing
+
+==> Loading Tags
+    {% load library_name %} → Load custom template tags or filters
+
+==>Others
+  {% comment %} ... {% endcomment %} → Add comments that are ignored in rendering
+  {% regroup %} → Group a list of objects by an attribute
+  {% widthratio %} → Calculate ratios for templates
+
+===> Common built-in Django template tags include {% for %}, {% if %}, {% block %}, {% extends %}, {% include %}, {% url %}, {% static %}, {% csrf_token %}, {% load %}, and {% comment %}. These tags handle loops, conditions, template inheritance, security, and file linking.
+
+difference between extends and include
+       ===>{% extends %} is used for template inheritance where a child template overrides blocks of a base template. {% include %} is used to insert reusable template fragments as-is, without block overriding.
+
+
+How does {% for %} loop work in templates?
+
+===>The {% for %} loop in Django templates iterates over any iterable (list, queryset, or dictionary). Each item is accessed using a loop variable, and special forloop variables (like forloop.counter or forloop.first) can be used. {% empty %} handles empty iterables.
+
+
+Key Points
+  {% for %} iterates over any iterable in the template.
+  Use forloop variables to track indices or check first/last items.
+  {% empty %} handles empty iterables gracefully.
+  Works with lists, querysets, tuples, and dictionary items (.items).
+
+
+How does {% if %} conditional work in templates?
+
+===>The {% if %} tag in Django templates allows conditional rendering of content. You can use {% else %} and {% elif %} for multiple branches. Variables that are None, empty, or False are treated as False. Logical operators like and, or, and not can also be used for simple expressions.
+
+What is the difference between {% include %} and {% extends %}?
+
+====>{% extends %} is used for template inheritance where a child template overrides blocks of a base template. {% include %} is used to insert reusable template fragments as-is, without block overriding.
+
+How do you load custom template tags?
+
+===>To load custom template tags in Django, first create a templatetags directory inside your app, define your tags or filters in a Python file with register, and then use {% load custom_tags %} in your template to access them.
+
+Key Points
+  templatetags directory must be inside a registered app.
+  Always include __init__.py.
+  Use register to register filters and tags.
+  Load the tags in the template using {% load custom_tags %}.
+  After loading, you can use your custom tags or filters anywhere in that template.
+
+What is {% csrf_token %} used for?
+
+===>{% csrf_token %} is used in Django templates to add a hidden token in forms for CSRF protection. It ensures that POST requests come from trusted sources, preventing Cross-Site Request Forgery attacks.
+
+Key Points
+  Required in all POST forms (or any state-changing requests: POST, PUT, DELETE).
+  Prevents malicious sites from forging requests to your site.
+  Works automatically with Django’s CSRF middleware.
+  For AJAX requests, you must include the CSRF token in headers.
+
+What are {% block %} and {% endblock %}?
+
+===>{% block %} and {% endblock %} define sections in a base template that child templates can override. They are used in template inheritance to create flexible, reusable layouts.
+
+How do you handle empty loops using {% empty %}?
+
+===>The {% empty %} tag is used inside a {% for %} loop to handle cases where the iterable is empty. It allows you to show alternate content if there are no items to display.
+
+{% for item in iterable %}
+    {{ item }}
+{% empty %}
+    <p>No items found.</p>
+{% end % }
+
+How do you render dynamic URLs in templates?
+
+===>In Django templates, the {% url %} tag generates dynamic URLs using a view’s name and optional parameters. This avoids hard-coded URLs and ensures templates stay consistent when URL patterns change.
+
+4️⃣ Template Filters
+
+What are template filters in Django?
+
+===>Template filters in Django are functions that modify or format template variables using the pipe | symbol. Examples include upper, lower, default, date, and custom filters. They are useful for rendering data in a desired format without changing the view logic.
+
+Name some commonly used filters.
+
+==>Commonly used Django template filters include upper, lower, title, default, default_if_none, length, join, date, time, yesno, pluralize, escape, safe, truncatechars, and floatformat. They are used to format, manipulate, or safely render data in templates.
+
+How do you convert text to uppercase or lowercase in templates?
+
+===>In Django templates, use the upper filter to convert text to uppercase, lower to convert to lowercase, and title to capitalize the first letter of each word. These filters allow text formatting directly in templates without modifying the view logic.
+
+How do you format dates using templates?
+
+===>In Django templates, the date filter is used to format date or datetime objects. You provide a format string (like "Y-m-d" or "F j, Y") to render the date in the desired format, keeping template presentation flexible and clean.
+
+How do you truncate strings or lists in templates?
+
+===>In Django templates, truncatechars and truncatewords are used to truncate strings by characters or words. The slice filter is used to limit lists or querysets to a specific range. These filters help display concise content without modifying view logic.
+
+What does the safe filter do?
+
+===>The safe filter in Django templates tells the template engine not to escape HTML characters, allowing raw HTML to be rendered. It should only be used for trusted content to avoid security issues.
+
+Can you create custom template filters?
+
+====>Yes, you can create custom template filters in Django by defining a Python function in a templatetags module, registering it with @register.filter, and loading it in templates using {% load %}. They allow reusable, template-level data processing that isn’t provided by built-in filters.
+
+How does the default filter work?
+
+5️⃣ Template Inheritance
+
+What is template inheritance?
+
+How do you use {% extends %} and {% block %}?
+
+What is the difference between extends and include?
+
+Why is template inheritance important?
+
+Can you override multiple blocks in a child template?
+
+6️⃣ Forms and CSRF
+
+How do you render a form in templates?
+
+What are {{ form.as_p }}, {{ form.as_table }}, and {{ form.as_ul }}?
+
+How do you display form errors in templates?
+
+Why is {% csrf_token %} necessary?
+
+Can you use custom widgets in templates?
+
+7️⃣ Static and Media Files
+
+How do you load static files in templates?
+
+What is the difference between static files and media files?
+
+How do you include images, CSS, and JS files in templates?
+
+How do you use the {% static %} template tag?
+
+8️⃣ Advanced Topics
+
+Can templates execute Python code?
+
+How do you prevent HTML escaping in templates?
+
+What are forloop variables inside a loop?
+
+Can you use nested loops in templates?
+
+How do you include partial templates?
+
+How do you pass context dynamically to included templates?
+
+How do you test templates in Django?
+
+How can templates access the logged-in user?
+
+9️⃣ Miscellaneous / Tips
+
+What is the difference between render() and HttpResponse?
+
+How do you debug templates?
+
+What is a template context processor?
+
+Can templates interact directly with models?
+
+How do you optimize template rendering performance?
+
+
+
+#============================================ORM(Objecti Relational Mapping)===========================
+
+
+====================Basic ORM Concepts===========================
+
+What is Django ORM?
+
+  ===>Definition:
+
+    ==>Django ORM is a layer that allows you to interact with the database using Python code instead of writing raw SQL queries. It maps Python classes (models) to database tables and Python objects to table rows.
+
+  ===>Purpose:
+
+    ===>Simplifies database operations.
+        Avoids database-specific SQL syntax.
+        Makes code clean, readable, and database-agnostic.
+
+  ===>How it Works
+
+          Model → Table:
+          Each Django model class corresponds to a database table.
+
+          Fields → Columns:
+          Each model field corresponds to a column in the table.
+
+          Instance → Row:
+          Each model instance corresponds to a row in the table.
+
+          QuerySet → SQL Query:
+          Django ORM automatically generates SQL queries for common operations like select, insert, update, and delete.
+
+What are models in Django?
+
+ ===>In Django, models are Python classes used to define the structure and behavior of database tables. They provide an abstraction layer through Django ORM, allowing developers to insert, query, update, and delete records using Python code instead of SQL.
+
+   what is the abstraction
+      
+      ==>The abstraction layer in Django ORM means that Django allows developers to interact with the database using Python code instead of writing raw SQL queries.
+
+What is the difference between a model and a database table?
+
+===>A model is the Python representation of data, while a database table is the actual storage structure in the database. The model defines how the table should look, and Django ORM converts the model into a table during migrations.
+
+How does Django map Python classes to database tables?
+
+===>Django maps Python classes to database tables using its ORM. When a model is defined, migrations are created and applied, converting the model fields into SQL schema. The class becomes a table, attributes become columns, and model instances become rows.
+
+What is the purpose of Meta class in a Django model?
+
+===>The Meta class in Django models is used to define metadata about the model, such as database table name, ordering, permissions, indexes, and constraints. It configures how the model behaves but does not define fields.
+
+
+What are model fields and field types?
+
+===>Model fields are attributes in a Django model that define the structure and type of data stored in the database. Django provides different field types like CharField, IntegerField, DateField, BooleanField, and relational fields such as ForeignKey, OneToOneField, and ManyToManyField.
+
+How do you create a primary key in Django models?
+
+===>Django automatically creates a primary key field named id if none is defined. To create a custom primary key, you set primary_key=True on a field such as AutoField, IntegerField, or UUIDField. Only one primary key is allowed per model.
+
+What are __str__ and __repr__ methods in Django models?
+
+===>__str__() returns a human-readable representation of the model, commonly used in Django admin and templates. __repr__() returns a developer-friendly and detailed string used for debugging. In Django, overriding __str__() is common to make admin and UI output readable.
+
+What are model relationships: OneToOne, ForeignKey, ManyToMany?
+
+Relatieonship Type                         	Django Field	                      Database Meaning                         	Example
+On-to-One	                              OneToOneField	                        One record ↔ One record	                 User ↔ Profile
+One-to-Many	                              ForeignKey	                        One record ↔ Many records               Category → Products
+Many-to-Many	                          ManyToManyField	                        Many ↔ Many	                           Students ↔ Courses
+
+===>Django supports three relationship types: OneToOneField for one-to-one mapping, ForeignKey for one-to-many relationships, and ManyToManyField for many-to-many relationships. These allow Django models to represent complex relational database structures.
+
+How do you define default values and nullability in fields?
+
+===>In Django, null=True allows the database to store NULL values, while blank=True allows the field to be optionally left empty in forms. A default value is set using the default attribute, which Django applies automatically when no value is provided.
+
+1. null — Database Level Nullability
+  null=True means the column in the database is allowed to store NULL.
+  null=False means the field must have a value in the DB.
+2. blank — Validation Level (Forms/Admin)
+  blank=True means the field can be left empty in Django forms.
+  blank=False means the field is required in forms.
+3. default — Automatic Value if None Provided
+
+2️⃣ Creating and Managing Data
+
+How do you create a model instance and save it?
+
+===>we can  create a model instance by initializing the model class and then calling save(), or by using Model.objects.create() which saves automatically.
+
+How do you update an existing record using ORM?
+
+===>To update a record, you can either fetch the object, modify its fields, and call .save(), or use QuerySet.update() to update records directly in the database without loading them.
+
+How do you delete a record using ORM?
+
+===>You delete records using the .delete() method—either by retrieving the object and calling .delete(), or by calling .delete() on a queryset to remove multiple rows directly.
+
+===>Important Notes:
+    ===>.delete() does not call save(), but it triggers Django’s pre_delete and post_delete signals.
+       If the model has ForeignKey with on_delete rules, they also apply (CASCADE, SET_NULL, PROTECT, etc.).
+
+How do you perform bulk create, update, or delete?
+
+===>Django provides bulk_create(), bulk_update(), and queryset .delete() for efficient bulk operations, allowing multiple records to be inserted, updated, or deleted in a single query without looping.
+
+filter() vs get() vs exclude() differences?
+
+  ===>filter() returns a queryset of matching records, get() returns exactly one record and errors if not found or multiple exist, and exclude() returns all records except the ones matching the condition.
+
+How do you handle auto_now and auto_now_add fields?
+
+===>auto_now_add sets the timestamp only when the record is created, while auto_now updates the timestamp every time the record is saved.
+
+How do you filter data using filter(), exclude(), and get()?
+
+===>filter() returns a queryset of matching results, exclude() returns results except those matching the condition, and get() returns exactly one object, raising an error if zero or multiple records exist.
+
+What is the difference between get() and filter()?
+
+===>get() is used when you expect exactly one object and raises errors if the result count is not one, while filter() returns a queryset and can return zero, one, or multiple objects without raising an error.
+
+How do you order query results?
+
+===>In Django ORM, we sort query results using the order_by() method. It supports ascending (default) and descending order using a - prefix. It can sort by multiple fields and related model fields.
+
+How do you limit query results ([:10]) in Django ORM?
+
+===>Django allows limiting query results using Python slicing syntax. The slicing is translated into SQL LIMIT and OFFSET, making it efficient without loading the full dataset.
+
+How do you access related objects using the ORM (reverse relationships)?
+
+===>Django automatically creates reverse relations using a default naming convention (<model>_set), which can be customized using related_name. These reverse relationships allow you to query related objects from the opposite direction using ORM.
+
+3️⃣ QuerySet Operations
+
+What is a QuerySet?
+
+===>A QuerySet in Django is a collection of records retrieved from the database using Django ORM. It is lazy, chainable, and allows filtering, ordering, and slicing operations using Python instead of raw SQL.
+
+How are QuerySets lazy?
+
+===>QuerySets in Django are lazy, meaning they don’t query the database until the data is actually needed. This allows efficient query building, reduces unnecessary database calls, and improves performance. Query execution occurs only when the QuerySet is evaluated (e.g., during iteration, slicing, converting to list, or calling .exists(), .first(), etc.).
+
+Difference between all(), values(), and values_list()?
+
+===>all() returns complete model instances, values() returns data as a dictionary of selected fields, and values_list() returns data as tuples (or a flat list). We use values() and values_list() when we need lightweight data extraction instead of full model objects.
+
+Difference between exists(), count(), and len(QuerySet)?
+
+===>exists() checks if any record exists and is very fast.
+count() returns the exact number of records using COUNT(*).
+len(QuerySet) gives the length but may trigger a full data fetch, making it slower unless the QuerySet is already evaluated.
+
+How do you chain QuerySet filters?
+
+  ===>Chaining QuerySet filters means applying multiple filtering conditions step by step.
+
+  ===>QuerySet filters can be chained because Django QuerySets are lazy and chainable. Each filter call adds more conditions and Django merges them into a single SQL query. Chaining helps write readable and modular filtering logic.
+
+How do you use distinct() and annotate()?
+
+===>distinct() is used to remove duplicate rows from QuerySets and return unique values, especially during joins.
+annotate() is used to add calculated fields like counts, sums, or averages to each row using aggregation functions.
+
+What is aggregation (Sum, Avg, Count, Max, Min)?
+
+===>Aggregation in Django allows performing summary calculations like Sum, Avg, Count, Max, and Min on QuerySets. It uses the aggregate() function to return a single result dictionary representing the summarized value from the database.
+
+Difference between select_related and prefetch_related?
+
+===>Use select_related() for one-to-one or foreign key relationships (single object) and use prefetch_related() for many-to-many or reverse foreign key relationships (multiple objects) to reduce database queries and improve performance.
+
+How do you use Q objects for complex lookups (OR/AND)?
+
+===>Q objects allow complex database queries using logical operators such as AND (&), OR (|), and NOT (~). They are used when regular filters are not sufficient, especially for OR conditions.
+
+How do you use F expressions for database-level operations?
+
+===>F expressions in Django ORM allow you to reference model field values directly in the database for queries and updates. They support arithmetic operations and comparisons, enabling efficient, safe, and race-condition-free updates without fetching data into Python.
+
+4️⃣ Advanced ORM
+
+What are Manager and QuerySet classes?
+
+===>In Django, a Manager is the interface to the database through which queries are made (default objects), while a QuerySet is the collection of results returned by those queries. Managers create and return QuerySets, which are lazy, chainable, and iterable. Custom managers can be used to encapsulate reusable query logic.
+
+How do you create a custom manager?
+
+===>A custom manager in Django is a subclass of models.Manager that defines reusable query methods. You can override get_queryset() to modify the default QuerySet or add custom methods to simplify frequently used queries. Attach it to a model to use it like Model.custom_manager.method().
+
+What is get_or_create() and update_or_create()?
+
+===>get_or_create() fetches an object if it exists or creates a new one if it doesn’t.
+update_or_create() fetches an object and updates it if it exists, or creates a new one if it doesn’t. Both return (object, created).
+
+How do you perform raw SQL queries using ORM?
+
+===>Django allows raw SQL queries via Model.objects.raw() for SELECT queries that return model instances, and connection.cursor() for custom INSERT, UPDATE, or DELETE statements. Always use parameterized queries to prevent SQL injection, but ORM should be preferred for maintainability and database independence.
+
+How do you use exists() efficiently in large tables?
+
+
+===>For large tables, exists() is the most efficient way to check if rows matching a condition exist. It generates a SELECT 1 ... LIMIT 1 query, avoiding fetching all data into memory, unlike len(QuerySet) or count().
+
+
+How do you handle transactions in Django ORM?
+
+===>Django ORM handles transactions using the transaction.atomic() context manager or decorator. It ensures atomicity: either all operations inside the block succeed, or all are rolled back if an exception occurs. This is useful for multi-step operations across one or more tables.
+
+Difference between bulk_create() vs normal save() in performance?
+
+===>ave() inserts one object at a time, triggers signals, and executes custom logic, making it slower for large datasets. bulk_create() inserts multiple objects in a single query, ignoring signals and custom save() logic, making it much faster for bulk operations.
+
+What is select_related vs prefetch_related (performance and use cases)?
+
+===>select_related fetches related single-object relationships (ForeignKey/OneToOne) using SQL JOIN in one query, improving performance.
+prefetch_related fetches multi-object relationships (ManyToMany or reverse ForeignKey) in separate queries, avoiding N+1 queries and improving performance when dealing with collections.
+
+How do you implement multi-table inheritance in Django models?
+
+===>Multi-table inheritance in Django allows a parent model and child models to have separate database tables. The child table has a one-to-one relationship with the parent, enabling shared parent fields and child-specific fields. Queries can access parent and child fields, but JOINs are used under the hood.
+
+What are proxy models in Django ORM?
+
+===>A proxy model in Django ORM is a subclass of a model that uses the same database table but allows customization of behavior, methods, or default ordering. No new table is created, making it ideal for behavior-level changes without affecting the schema.
+
+5️⃣ Relationships
+
+How do you create a OneToOneField?
+
+===>A OneToOneField in Django creates a one-to-one relationship between two models, ensuring that each row in one table corresponds to exactly one row in another. It’s often used for user profile models or extensions of existing models.
+
+How do you create a ForeignKey field?
+
+===>A ForeignKey in Django defines a many-to-one relationship where multiple instances of one model can be linked to a single instance of another model. It’s used for relationships like Employee → Department, with on_delete specifying behavior on deletion.
+
+How do you create a ManyToManyField?
+
+===>A ManyToManyField in Django creates a many-to-many relationship between two models, allowing multiple instances of one model to be linked to multiple instances of another. Django manages the intermediate table automatically.
+
+How do you filter across relationships (lookups with __)?
+
+===>In Django ORM, you can filter across relationships using double underscores (__) to traverse related fields. For example, Employee.objects.filter(department__name="IT") filters employees based on a related Department model. This works for ForeignKey, OneToOneField, and ManyToManyField.
+
+How do you access related objects (forward and reverse relationships)?
+
+===>In Django, forward relationships are accessed using the field name on the model that has the relation, while reverse relationships use modelname_set by default or a custom related_name. This works for ForeignKey, OneToOneField, and ManyToManyField.
+
+What is related_name and why is it used?
+
+===>related_name in Django is used to give a custom name to the reverse relationship of a relational field. It improves code readability, avoids conflicts when multiple relationships exist, and makes reverse queries more intuitive.
+
+What is through in ManyToManyField?
+
+===>In Django, the through parameter in a ManyToManyField allows you to use a custom intermediate model instead of the auto-created table. It’s used when you want to store extra information or apply custom behavior for the relationship between two models.
+
+How do you delete a related object and handle cascading?
+
+
+==>In Django, the on_delete parameter defines how deletions of related objects are handled. CASCADE deletes dependent objects, SET_NULL nullifies the field, and PROTECT prevents deletion if related objects exist. This ensures data integrity when deleting related records.
+
+
+What is on_delete and its options (CASCADE, SET_NULL, PROTECT)?
+
+===>on_delete in Django specifies how a relational field behaves when the referenced object is deleted. Common options are:
+
+    CASCADE: delete related objects,
+    SET_NULL: nullify the field,
+    PROTECT: prevent deletion and raise an error,
+    SET_DEFAULT: assign a default value,
+    DO_NOTHING: leave database as is.
+
+
+How do you prefetch related objects efficiently?
+
+===>prefetch_related() in Django is used to fetch related objects efficiently, especially for ManyToMany or reverse ForeignKey relationships. It reduces the N+1 query problem by executing a single additional query and caching the results
+
+6️⃣ Transactions and Performance
+
+How do you handle database transactions in Django ORM?
+
+===>In Django, database transactions ensure multiple operations either all succeed or all fail. We use transaction.atomic() as a context manager or decorator to create a transaction block. If an exception occurs inside the block, all changes are rolled back, ensuring data integrity.
+
+What is atomic() and why is it used?
+
+===>atomic() in Django is used to wrap a block of database operations in a transaction. All operations inside succeed or fail together, ensuring data integrity. It also supports nested transactions through savepoints.
+
+How do you avoid N+1 query problems?
+
+===>The N+1 query problem occurs when accessing related objects in a loop triggers multiple queries. In Django, it is avoided by using select_related() for ForeignKey/OneToOne relationships and prefetch_related() for ManyToMany or reverse relations, reducing queries and improving performance.
+
+How do you optimize queries for performance?
+
+===>To optimize Django queries:
+    Avoid N+1 queries using select_related() and prefetch_related()
+    Limit data with slicing, only(), or values()
+    Use database aggregation/annotation instead of Python loops
+    Add indexes on frequently queried fields
+    Cache expensive queries and use transactions wisely
+
+How do you use select_for_update()?
+
+===>select_for_update() in Django locks selected rows during a transaction to prevent concurrent modifications. It is used inside transaction.atomic() to ensure safe updates in concurrent environments, such as banking or inventory systems.
+
+7️⃣ Raw SQL and Advanced Queries
+
+How do you execute raw SQL queries in Django ORM?
+
+===>In Django, you can execute raw SQL queries using Model.objects.raw() for SELECT statements, which returns model instances, or connection.cursor() for custom SQL like INSERT, UPDATE, or DELETE. Always use parameterized queries to avoid SQL injection.
+
+
+How do you perform complex joins using ORM?
+
+===>In Django ORM, complex joins are handled automatically via related fields. Use select_related() for single-valued relationships, prefetch_related() for multi-valued relationships, and __ lookups to filter across related tables. Aggregation and Q objects allow more advanced queries, all without writing raw SQL.
+
+How do you annotate and aggregate complex queries?
+
+===>aggregate() in Django performs calculations over an entire queryset (returns a dictionary), while annotate() adds calculated fields per object. Both can use functions like Count, Sum, Avg, Max, Min to handle complex queries efficiently, including filtering and joins across related models.
+
+How do you filter on annotated fields?
+
+===>In Django ORM, after annotating a queryset with computed fields using annotate(), you can filter based on those fields just like regular fields. For example, annotate(emp_count=Count('employee')).filter(emp_count__gt=5) returns objects with computed emp_count greater than 5. Always annotate before filtering on the computed field.
+
+How do you use extra() in Django ORM (deprecated, but sometimes asked)?
+
+
+===>extra() in Django ORM allows adding custom SQL clauses (SELECT, WHERE, ORDER BY) to queries. It is deprecated and generally replaced by annotate(), RawSQL(), and Q objects, but it may still appear in legacy code or interviews.
+
+8️⃣ Migration & Schema
+
+How do ORM models relate to database migrations?
+
+===>Django ORM models define the structure of database tables in Python. Migrations are auto-generated files that translate these model definitions into actual database schema changes. Any addition, removal, or modification in models is reflected in the database through migrations.
+
+How do you rename a field without losing data?
+
+===>To rename a field without losing data, update the field name in models.py and run makemigrations. Django will generate a RenameField migration that safely renames the database column while preserving all existing data.
+
+How do you handle schema changes in production?
+
+===>In production, handle schema changes by using Django migrations instead of manual SQL, testing migrations in staging, backing up data, using atomic transactions, carefully handling non-nullable fields, scheduling large changes during low traffic, and having a rollback plan.
+
+What is managed = False in Meta class?
+
+===>managed = False in the Meta class tells Django not to manage the database table via migrations. It’s used for legacy tables, database views, or externally managed tables, while still allowing ORM operations.
+
+How do you map ORM fields to specific database columns?
+
+===>In Django ORM, you can map a model field to a specific database column using the db_column attribute. For example, full_name = models.CharField(max_length=100, db_column='emp_name') maps the ORM attribute full_name to the database column emp_name, allowing ORM operations while preserving custom column names.
+
+9️⃣ Common Pitfalls / Best Practices
+
+What happens if you forget to call save() after creating an object?
+
+===>If you forget to call save() after creating a Django model instance using the constructor, the object will exist only in memory and will not be saved to the database. To persist it, you must call save() or use objects.create(), which saves immediately.
+
+Why should you avoid using len(QuerySet) on large tables?
+
+===>Avoid using len(QuerySet) on large tables because it loads all rows into memory, which is slow and memory-intensive. Instead, use QuerySet.count(), which executes a SELECT COUNT(*) query and is efficient.
+
+When should you use bulk_create() vs save() in loops?
+
+
+===>Use save() in loops for small datasets or when signals/custom save logic is needed. Use bulk_create() for large datasets because it inserts all records in one query, improving performance, but it doesn’t trigger signals or call save() methods.
+
+How to avoid lazy evaluation pitfalls with QuerySets?
+
+===>Django QuerySets are lazy and don’t hit the database until evaluated. To avoid pitfalls: evaluate once if used multiple times, use exists() for boolean checks, use iterator() for large datasets, and avoid repeated evaluation of the same QuerySet.
+
+How do you handle large datasets efficiently in Django ORM?
+
+===>For large datasets in Django ORM, you should filter data, fetch only required fields (only()/defer()), use iterator() to avoid memory caching, perform bulk operations, paginate in batches, add database indexes, and avoid N+1 queries using select_related() and prefetch_related().
+
+
+===================================================middleware===================================================================================
+
+
+
+Basic Understanding
+
+What is Django middleware?
+
+===>Django middleware is a hook into the request/response cycle that allows you to process requests before they reach views, responses before they are sent to clients, and handle exceptions. It’s used for tasks like authentication, logging, caching, and security.
+
+
+What is the purpose of middleware in Django?
+
+===>The purpose of middleware in Django is to handle cross-cutting concerns like authentication, logging, caching, and security by processing requests before views and responses before they are sent to clients, as well as handling exceptions in a centralized way.
+
+How does middleware work in the request/response cycle?
+
+===>Middleware in Django works as a pipeline around the request/response cycle.
+
+    Request phase: top-down execution before the view, can modify or block the request.
+    View execution: handles the request.
+    Response phase: bottom-up execution after the view, can modify the response before it’s sent to the client.
+
+What is the difference between request middleware and response middleware?
+
+===>Request middleware runs before the view to inspect or modify requests and can short-circuit them.
+Response middleware runs after the view to inspect or modify responses before they are sent to the client.
+
+What is the difference between old-style and new-style middleware?
+
+===>Old-style middleware uses multiple methods like process_request and process_response and was used in Django <1.10.
+New-style middleware (Django 1.10+) is a callable class using __call__() to handle request and response in a single place. It’s simpler, faster, and easier to maintain.
+
+
+2️⃣ Types of Middleware Methods
+
+What methods can a middleware class implement? (__init__, __call__, process_request, process_view, process_template_response, process_exception, process_response)
+
+When is process_request called?
+
+When is process_response called?
+
+What is process_view used for?
+
+What is process_exception used for?
+
+What is process_template_response?
+
+3️⃣ Middleware Order and Behavior
+
+How does Django determine the order of middleware execution?
+
+What is the difference between the request and response middleware order?
+
+How can middleware affect performance?
+
+Can middleware modify the request or response? Give examples.
+
+What happens if a middleware returns a response in process_request?
+
+4️⃣ Custom Middleware
+
+How do you write a custom middleware in Django?
+
+How do you add a custom middleware to the project? (settings.MIDDLEWARE)
+
+Can you access the view function inside a middleware? How?
+
+How do you raise an exception or block a request inside middleware?
+
+How do you add custom headers to all responses via middleware?
+
+How do you implement authentication or logging using middleware?
+
+5️⃣ Advanced Topics
+
+What is the difference between old-style and new-style middleware?
+
+How does middleware interact with Exception handling?
+
+How do you chain multiple middleware properly?
+
+How do you make middleware thread-safe?
+
+Can middleware modify request.user?
+
+Can middleware short-circuit the response cycle? How?
+
+How do middleware and signals differ?
+
+6️⃣ Real-World/Scenario Questions
+
+How would you implement IP-based blocking using middleware?
+
+How would you implement request logging and response timing middleware?
+
+How would you add a custom header to all responses?
+
+How would you measure request processing time using middleware?
+
+How can you handle CORS headers via middleware?
+
+How can middleware help in multi-tenancy projects?
+
+7️⃣ Miscellaneous
+
+How does Django handle exceptions raised in middleware?
+
+Can middleware access settings? Give an example.
+
+Can middleware perform database operations? Is it recommended?
+
+Difference between MIDDLEWARE and MIDDLEWARE_CLASSES.
+
+How do third-party middleware work?
